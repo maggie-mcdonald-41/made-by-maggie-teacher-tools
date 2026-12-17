@@ -1,0 +1,214 @@
+
+    /* ======= Core theme (pulled from your organizer palette) ======= */
+    html { scroll-behavior: smooth; }
+    :root {
+      --color-blue-dark: #004860;
+      --color-teal: #05C1B8;
+      --color-teal-light: #0AD1CC;
+      --color-aqua: #84EBE6;
+      --color-orange: #FF9900;
+      --color-yellow: #FFB800;
+      --color-yellow-light: #FFD466;
+      --color-red: #FF5D52;
+      --color-peach: #FF8F85;
+      --color-pink: #FFA69E;
+      --card: #ffffff;
+      --bg: #f6fbff;
+      --text: #123;
+      --muted: #4b5b66;
+      --border: rgba(0,0,0,.12);
+      --shadow: 0 8px 20px rgba(0,0,0,.08);
+    }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* ✨ Colorful "worksheet page" background */
+  background:
+    radial-gradient(900px 520px at 12% 10%, rgba(5,193,184,.18), transparent 55%),
+    radial-gradient(900px 520px at 88% 14%, rgba(255,184,0,.18), transparent 55%),
+    radial-gradient(900px 520px at 20% 88%, rgba(255,93,82,.16), transparent 55%),
+    radial-gradient(900px 520px at 92% 88%, rgba(132,235,230,.18), transparent 55%),
+    linear-gradient(180deg, #f7fbff 0%, #f4fbff 45%, #ffffff 100%);
+  background-attachment: fixed;
+}
+
+body.dark-mode {
+  --bg:#121619; --text:#f1f1f1; --card:#1c242b; --muted:#c9d3db; --border: rgba(255,255,255,.14);
+  background: var(--bg);
+}
+    /* Progress */
+    .progress-wrapper{ position: fixed; top:0; left:0; width:100%; padding:10px 16px; background:#e0f0ff; z-index:1000; box-shadow:0 2px 6px rgba(0,0,0,.1);} 
+    body.dark-mode .progress-wrapper{ background:#2a3b4c; }
+    .progress-bar{ height:12px; width:0%; border-radius:999px; background: linear-gradient(90deg, #00c6ff, #0072ff); transition: width .25s ease; }
+    body.dark-mode .progress-bar{ background: linear-gradient(90deg, #66fcf1, #45a29e); }
+    .progress-message{ text-align:center; margin-top:6px; font-weight:700; color: var(--color-pink); }
+
+    .wrap{ max-width: 980px; margin: 86px auto 80px; padding: 0 16px; }
+    h1{ margin: 10px 0 8px; font-size: 2rem; color: var(--color-blue-dark); }
+    body.dark-mode h1{ color: var(--color-aqua); }
+    .sub{ color: var(--muted); margin: 0 0 16px; line-height:1.35; }
+
+    .utility{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding: 12px; border:1px solid var(--border); background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
+    .toggles{ display:flex; gap:10px; flex-wrap:wrap; }
+    .toggle{ display:flex; align-items:center; gap:8px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.5); }
+    body.dark-mode .toggle{ background: rgba(0,0,0,.15); }
+
+    .actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    button{ cursor:pointer; border:none; border-radius: 12px; padding: 10px 12px; font-weight: 700; background: var(--color-teal); color:#001b1a; }
+    button.secondary{ background: transparent; border: 1px solid var(--border); color: var(--text); }
+    button:active{ transform: translateY(1px); }
+
+    .grid{ display:grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+.card{
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+
+  /* ✨ subtle "sheet" depth */
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ soft highlight sheen (light mode only) */
+body:not(.dark-mode) .card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: radial-gradient(700px 160px at 18% 0%, rgba(255,255,255,.65), transparent 55%);
+  pointer-events:none;
+}
+
+/* ✅ Color-coded RACES cards (no HTML changes needed) */
+.card[data-plot]{
+  border-top-width: 6px;
+}
+
+/* Your palette → letter colors */
+.card[data-plot="R"]{ border-top-color: var(--color-teal); }
+.card[data-plot="A"]{ border-top-color: var(--color-yellow); }
+.card[data-plot="C"]{ border-top-color: var(--color-orange); }
+.card[data-plot="E"]{ border-top-color: var(--color-peach); }
+.card[data-plot="S"]{ border-top-color: var(--color-red); }
+
+/* Make the badge feel more "sticker-y" in light mode */
+body:not(.dark-mode) .badge{
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 6px 14px rgba(0,0,0,.06);
+}
+    .row2{ display:grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+    @media (max-width: 760px){ .row2{ grid-template-columns: 1fr; } }
+
+    label{ display:block; font-weight:800; margin-bottom: 6px; }
+    input[type="text"], textarea{ width:100%; box-sizing:border-box; border-radius: 12px; border: 1px solid var(--border); padding: 10px 12px; font-size: 1rem; background: transparent; color: var(--text); }
+    textarea{ min-height: 84px; resize: vertical; }
+
+    .plot-graphic{ display:flex; justify-content:center; }
+    .plot-graphic svg{ width: min(560px, 100%); height:auto; }
+
+    .section-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .badge{ font-weight:900; padding: 6px 10px; border-radius: 999px; background: rgba(5,193,184,.18); border: 1px solid rgba(5,193,184,.35); }
+
+    .editable{ min-height: 92px; border-radius: 14px; border: 1px dashed rgba(0,0,0,.25); padding: 10px 12px; background: rgba(255,255,255,.55); outline: none; line-height: 1.4; }
+    body.dark-mode .editable{ background: rgba(0,0,0,.18); border-color: rgba(255,255,255,.22); }
+    .editable:focus{ border-style: solid; border-color: var(--color-teal); box-shadow: 0 0 0 3px rgba(5,193,184,.22); }
+
+    details{ border:1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-top: 10px; }
+    summary{ cursor:pointer; font-weight: 900; }
+
+    .starter-bar{ display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 8px; }
+    .chip{ padding: 8px 10px; border-radius: 999px; background: rgba(255,184,0,.18); border: 1px solid rgba(255,184,0,.35); color: var(--text); font-weight: 800; }
+
+    .footer-tools{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .checklist{ display:grid; gap: 6px; margin-top: 10px; }
+    .checklist label{ font-weight: 700; display:flex; gap:8px; align-items:flex-start; }
+
+    .tiny{ font-size: .9rem; color: var(--muted); }
+
+    /* Teacher log */
+    #teacher-log{ white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: .88rem; background: rgba(0,0,0,.04); padding: 10px; border-radius: 12px; border: 1px solid var(--border); }
+    body.dark-mode #teacher-log{ background: rgba(0,0,0,.25); }
+
+    /* Minimal toast placeholder (google integration uses this id if present) */
+    #loading-msg{ position:fixed; left:50%; top:70px; transform: translateX(-50%); padding: 10px 14px; border-radius: 999px; background: rgba(0,0,0,.75); color:#fff; z-index: 2000; display:block; }
+  
+
+    /* ======= OpenDyslexic font (local file) ======= */
+@font-face{
+  font-family: "OpenDyslexic";
+  src: url("../races-tool/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+    body.dyslexia-mode, body.dyslexia-mode *{
+      font-family: "OpenDyslexic", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif !important;
+      letter-spacing: 0.2px;
+    }
+
+    details.tips{
+      margin-top: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    details.tips summary{
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+      justify-content:flex-end;
+    }
+
+    #confetti-canvas{
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      display:block;
+    }
+
+
+    .voice-row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 10px;
+      justify-content:flex-start;
+    }
+    .voice-select{
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,.06);
+      min-width: 240px;
+    }
+
+    .footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 1.25rem;
+  background-color: var(--color-blue-dark);
+  color: #fff;
+  font-weight: bold;
+}
+
+*{box-sizing:border-box} .progress-wrapper{padding:8px 16px}.progress-message{color:var(--color-blue-dark)}body.dark-mode .progress-message{color:var(--color-aqua)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #078e89;outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed} textarea,select,input{font:inherit}textarea{line-height:1.6} .editor{min-height:155px;background:var(--card);border:1px solid var(--border);width:100%;padding:12px;border-radius:12px;color:var(--text);resize:vertical} #finalPreview{min-height:340px} .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1} .coach{margin-top:12px;padding:12px;border-left:4px solid var(--color-teal);background:rgba(5,193,184,.08);border-radius:8px}.coach ul{padding-left:22px;margin:6px 0}.coach li{margin:6px 0}.coach[hidden],[hidden]{display:none!important}.count{font-size:.86rem;color:var(--muted)}.plot-graphic svg{max-width:720px;width:100%;height:auto}.plot-graphic text{fill:var(--text);font-size:14px;font-weight:700}.note{padding:10px 12px;background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.35);border-radius:12px}.status{min-height:1.3em;color:var(--muted);font-size:.9rem} .section-head h2{font-size:1.2rem;margin:0}.section-head{flex-wrap:wrap} .mini{margin:8px 0}.toolbox p{line-height:1.6}.card::before{z-index:-1}.card{isolation:isolate} .navlinks{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.navlinks a{color:var(--text);text-decoration:none;border:1px solid var(--border);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.9rem}.card[id]{scroll-margin-top:75px}.voice-select{max-width:100%;min-width:0}.final-status{font-weight:700;color:var(--muted)}.teacher-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px} .section-controls{align-items:center} .word-count{margin-right:auto} @media(max-width:600px){.plan-grid,.teacher-grid{grid-template-columns:1fr}.wrap{padding:0 10px;margin-top:82px}.footer{font-size:1rem}.plot-graphic text{font-size:15px}} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}} 
